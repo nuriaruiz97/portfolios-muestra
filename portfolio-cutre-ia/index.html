@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Núria Ruiz | Portfolio | Desbloqueando el Potencial Digital | UX/UI | Frontend | Innovación</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: #fff; overflow-x: hidden;
+  }
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 99;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 60px; background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .logo { font-size: 26px; font-weight: 800; background: linear-gradient(90deg,#a855f7,#ec4899,#3b82f6); -webkit-background-clip: text; color: transparent; }
+  nav ul { display: flex; gap: 36px; list-style: none; }
+  nav a { color: #cbd5e1; text-decoration: none; font-size: 15px; }
+  .btn {
+    display: inline-block; padding: 16px 36px; border-radius: 999px; border: none;
+    background: linear-gradient(90deg,#a855f7,#ec4899); color: #fff; font-weight: 700;
+    font-size: 16px; text-decoration: none; box-shadow: 0 0 40px rgba(168,85,247,.6); cursor: pointer;
+  }
+  .btn.ghost { background: transparent; border: 2px solid #a855f7; box-shadow: none; }
+  .grad { background: linear-gradient(90deg,#a855f7,#ec4899,#f59e0b); -webkit-background-clip: text; color: transparent; }
+
+  /* HERO: título a la izquierda + "ilustración 3D" genérica a la derecha */
+  .hero { min-height: 100vh; display: flex; align-items: center; justify-content: space-between; gap: 60px; padding: 140px 100px 60px; }
+  .hero-text { max-width: 640px; }
+  .hero h1 { font-size: 60px; line-height: 1.1; margin: 16px 0 24px; }
+  .hero p { font-size: 20px; color: #cbd5e1; line-height: 1.6; margin-bottom: 36px; }
+  .typing { font-size: 22px; color: #ec4899; font-family: monospace; }
+  .typing::after { content: '|'; animation: blink 1s infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .blob3d { position: relative; width: 460px; height: 460px; animation: float 5s ease-in-out infinite; }
+  .sphere { position: absolute; border-radius: 50%; }
+  .s1 { width: 320px; height: 320px; left: 70px; top: 70px; background: radial-gradient(circle at 30% 30%, #f0abfc, #a855f7 45%, #4c1d95 80%); box-shadow: 0 40px 100px rgba(168,85,247,.6); }
+  .s2 { width: 120px; height: 120px; right: 10px; top: 20px; background: radial-gradient(circle at 30% 30%, #bae6fd, #3b82f6 50%, #1e3a8a); }
+  .s3 { width: 90px; height: 90px; left: 10px; bottom: 40px; background: radial-gradient(circle at 30% 30%, #fed7aa, #f59e0b 50%, #9a3412); }
+  .torus { position: absolute; width: 200px; height: 200px; right: 0; bottom: 0; border-radius: 50%; border: 34px solid #ec4899; box-shadow: inset 0 0 30px rgba(0,0,0,.4), 0 20px 50px rgba(236,72,153,.5); transform: rotateX(60deg) rotateZ(20deg); }
+  @keyframes float { 50% { transform: translateY(-20px); } }
+
+  section { padding: 100px 60px; text-align: center; }
+  h2 { font-size: 46px; margin-bottom: 14px; }
+  .sub { color: #94a3b8; font-size: 18px; margin-bottom: 60px; }
+
+  /* Sobre mí con foto "plástica" */
+  .about { display: flex; gap: 70px; align-items: center; max-width: 1150px; margin: 0 auto; text-align: left; }
+  .avatar {
+    width: 360px; height: 360px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+    filter: blur(2.2px) saturate(1.9) brightness(1.22) contrast(.8);
+    border: 6px solid transparent;
+    background: linear-gradient(#302b63,#302b63) padding-box, linear-gradient(135deg,#a855f7,#ec4899,#3b82f6) border-box;
+    box-shadow: 0 0 80px rgba(236,72,153,.5);
+  }
+  .about p { color: #cbd5e1; line-height: 1.8; font-size: 17px; margin-bottom: 18px; }
+  .about b { color: #fff; }
+
+  .stats { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 70px; }
+  .stat { background: rgba(255,255,255,.06); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.12); border-radius: 24px; padding: 32px 40px; max-width: 260px; }
+  .stat b { display: block; font-size: 48px; }
+  .stat span { color: #94a3b8; font-size: 15px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 1200px; margin: 0 auto; }
+  .card { background: rgba(255,255,255,.06); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.12); border-radius: 24px; padding: 34px; text-align: left; transition: .3s; }
+  .card:hover { transform: translateY(-10px) scale(1.03); box-shadow: 0 20px 60px rgba(168,85,247,.4); }
+  .card .icon { font-size: 44px; margin-bottom: 18px; }
+  .card h3 { font-size: 21px; margin-bottom: 10px; }
+  .card p { color: #94a3b8; line-height: 1.6; font-size: 15px; }
+  .card p b { color: #e9d5ff; }
+  .thumb { border-radius: 16px; margin-bottom: 20px; overflow: hidden; }
+  .thumb svg { display: block; width: 100%; height: auto; }
+  .tags { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag { font-size: 12px; padding: 6px 12px; border-radius: 999px; background: rgba(168,85,247,.2); color: #d8b4fe; }
+  .card a { display: inline-block; margin-top: 18px; color: #ec4899; text-decoration: none; font-weight: 600; }
+
+  .skills { max-width: 800px; margin: 0 auto; text-align: left; }
+  .skill { margin-bottom: 22px; }
+  .skill div { display: flex; justify-content: space-between; margin-bottom: 8px; }
+  .bar { height: 10px; border-radius: 99px; background: rgba(255,255,255,.1); }
+  .bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg,#a855f7,#ec4899); }
+
+  .testi { font-style: italic; text-align: center; }
+  .face { width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 16px; display: block; }
+  .stars { color: #f59e0b; font-size: 20px; margin-bottom: 14px; }
+  .who { margin-top: 18px; font-style: normal; font-weight: 700; }
+
+  .conclusion { max-width: 800px; margin: 0 auto; color: #cbd5e1; line-height: 1.8; font-size: 18px; }
+
+  form { max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  input, textarea { padding: 18px; border-radius: 14px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; font-size: 16px; }
+  .socials { margin-top: 30px; display: flex; justify-content: center; gap: 18px; font-size: 26px; }
+  .socials a { text-decoration: none; opacity: .7; }
+  footer { padding: 40px; text-align: center; color: #64748b; font-size: 14px; border-top: 1px solid rgba(255,255,255,.1); }
+  .disclaimer { margin-top: 12px; font-size: 12px; color: #475569; }
+
+  *:focus { outline: none; }
+  .sub { color: #6b6b9a !important; }
+  .why { display: flex; gap: 60px; align-items: center; max-width: 1150px; margin: 0 auto; text-align: left; }
+  .why ul { list-style: none; }
+  .why li { font-size: 18px; color: #8b8bb5; margin-bottom: 18px; line-height: 1.6; }
+  .why li b { color: #c4b5fd; }
+  .news { margin: 0 auto; max-width: 1100px; padding: 50px; border-radius: 30px; background: linear-gradient(90deg,#7c3aed,#db2777); display: flex; justify-content: space-between; align-items: center; gap: 30px; text-align: left; }
+  .news h3 { font-size: 30px; }
+  .news input { width: 300px; }
+  .ctas { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 50px; }
+  .chat { position: fixed; right: 30px; bottom: 30px; z-index: 100; background: linear-gradient(90deg,#a855f7,#ec4899); padding: 16px 22px; border-radius: 999px; font-weight: 700; box-shadow: 0 10px 40px rgba(236,72,153,.6); animation: float 2s ease-in-out infinite; }
+  .cookies { position: fixed; left: 30px; bottom: 30px; z-index: 100; max-width: 380px; background: #1e1b4b; border: 1px solid #4c1d95; border-radius: 18px; padding: 20px; font-size: 13px; color: #8b8bb5; }
+  .cookies div { display: flex; gap: 10px; margin-top: 12px; }
+  .cookies span { padding: 8px 14px; border-radius: 99px; background: #a855f7; color: #fff; font-weight: 700; font-size: 12px; }
+
+  .eyebrow { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 15px; font-weight: 400; color: #f472b6; margin-bottom: 14px; }
+  .eyebrow.left { text-align: left; }
+  .rec { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: 999px; border: 1px solid rgba(239,68,68,.6); background: rgba(239,68,68,.08); font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #fecaca; margin-bottom: 22px; box-shadow: 0 0 20px rgba(239,68,68,.25); }
+  .rec i { width: 9px; height: 9px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 10px #ef4444; animation: rec 1.2s infinite; }
+  @keyframes rec { 50% { opacity: .15; } }
+
+  .process { list-style: none; display: grid; grid-template-columns: repeat(4,1fr); gap: 32px; max-width: 1200px; margin: 0 auto; text-align: left; }
+  .process li { border-top: 2px solid; border-image: linear-gradient(90deg,#a855f7,#ec4899) 1; padding-top: 22px; }
+  .process .n { font-family: monospace; font-size: 15px; color: #ec4899; display: block; margin-bottom: 12px; }
+  .process strong { display: block; font-size: 20px; margin-bottom: 8px; }
+  .process p { font-size: 15px; color: #8b8bb5; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">✨ Núria.dev</div>
+  <ul>
+    <li><a href="#">Inicio</a></li>
+    <li><a href="#about">Sobre Mí</a></li>
+    <li><a href="#services">Servicios</a></li>
+    <li><a href="#projects">Portfolio</a></li>
+    <li><a href="#contact">Contacto</a></li>
+  </ul>
+  <a class="btn" href="#contact">Contrátame Ahora 🚀</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-text">
+    <span class="rec"><i></i>Disponible para nuevos proyectos</span>
+    <p class="eyebrow left">UI Developer · Frontend · UX/UI</p>
+    <p class="typing">Diseñando. Creando. Impulsando.</p>
+    <h1>Desbloquea <span class="grad">todo tu potencial</span> digital 🚀</h1>
+    <p>En el vertiginoso mundo del diseño digital, soy una apasionada UI Developer, Frontend y UX/UI Designer que está revolucionando la forma en que los usuarios interactúan con la tecnología. Mi trabajo es un testamento de la innovación y la excelencia. 💡</p>
+    <a class="btn" href="#projects">Sumérgete en Mi Trabajo →</a>
+    &nbsp;
+    <a class="btn ghost" href="#">Descargar CV 📄</a>
+    <div class="ctas" style="justify-content:flex-start;margin-top:16px"><a class="btn" href="#">Agenda una Demo 📅</a><a class="btn ghost" href="#">Suscríbete 🔔</a></div>
+  </div>
+  <div class="blob3d" aria-hidden="true">
+    <div class="sphere s1"></div><div class="sphere s2"></div><div class="sphere s3"></div><div class="torus"></div>
+  </div>
+</div>
+
+<!-- SOBRE MÍ -->
+<section id="about">
+  <p class="eyebrow">Quién soy</p>
+  <h2>Sobre <span class="grad">Mí</span></h2>
+  <p class="sub">Conociéndome mejor 😊</p>
+  <div class="about">
+    <img class="avatar" src="../assets/nuria.jpg" alt="foto de perfil">
+    <div>
+      <p><b>Pasión:</b> Estoy siendo una profesional apasionada por la tecnología, buscando siempre elevar cada proyecto al siguiente nivel.</p>
+      <p><b>Visión:</b> Creo firmemente que el buen diseño hace sentido cuando impulsa resultados medibles y transforma negocios.</p>
+      <p><b>Experiencia:</b> Con más de 10 años de experiencia en la industria, he ayudado a cientos de marcas a alcanzar sus objetivos.</p>
+      <p><b>Compromiso:</b> Al final del día, lo que realmente importa es entregar valor y superar expectativas.</p>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b class="grad">+500</b><span>Proyectos completados con éxito</span></div>
+    <div class="stat"><b class="grad">100%</b><span>Clientes satisfechos</span></div>
+    <div class="stat"><b class="grad">87%</b><span>de los reclutadores prefieren perfiles como el mío*</span></div>
+    <div class="stat"><b class="grad">[X]</b><span>Años de experiencia</span></div>
+  </div>
+  <p class="sub" style="margin:24px 0 0;font-size:13px">*Según un estudio reciente de 2019.</p>
+</section>
+
+<!-- SERVICIOS: tres tarjetas con icono, de manual -->
+<section id="services">
+  <p class="eyebrow">Lo que hago</p>
+  <h2>Mis <span class="grad">Servicios</span></h2>
+  <p class="sub">Lo que puedo hacer por ti</p>
+  <div class="grid">
+    <div class="card"><div class="icon">🎨</div><h3>Diseño UX/UI</h3><p><b>Innovación:</b> Elevando la experiencia de usuario con interfaces intuitivas que revolucionan la forma de interactuar.</p></div>
+    <div class="card"><div class="icon">💻</div><h3>Desarrollo Frontend</h3><p><b>Rendimiento:</b> Impulsando tu presencia digital con webs rápidas, responsive y escalables usando tecnologías de vanguardia.</p></div>
+    <div class="card"><div class="icon">🚀</div><h3>Producto Digital</h3><p><b>Transformación:</b> Soluciones end-to-end que llevan tu negocio al siguiente nivel y más allá.</p></div>
+  </div>
+</section>
+
+
+<section>
+  <p class="eyebrow">Mi diferencial</p>
+  <h2>¿Por Qué <span class="grad">Elegirme</span>?</h2>
+  <p class="sub">Soluciones integrales para el mercado actual</p>
+  <div class="why">
+    <svg width="420" height="380" viewBox="0 0 420 380" role="img" aria-label="ilustración">
+      <ellipse cx="210" cy="350" rx="170" ry="18" fill="rgba(0,0,0,.25)"/>
+      <rect x="250" y="60" width="140" height="95" rx="12" fill="#3b82f6" opacity=".9" transform="rotate(8 320 107)"/>
+      <rect x="265" y="80" width="80" height="8" rx="4" fill="#fff" opacity=".7" transform="rotate(8 320 107)"/>
+      <rect x="265" y="98" width="100" height="8" rx="4" fill="#fff" opacity=".5" transform="rotate(8 320 107)"/>
+      <rect x="20" y="40" width="120" height="80" rx="12" fill="#ec4899" opacity=".85" transform="rotate(-10 80 80)"/>
+      <path d="M190 150 q-40 120 -20 200 h90 q10 -90 -30 -200z" fill="#f59e0b"/>
+      <circle cx="205" cy="128" r="16" fill="#e8b896"/>
+      <path d="M180 175 q-120 -30 -150 -110" stroke="#e8b896" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <path d="M225 175 q130 10 150 -80" stroke="#e8b896" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <path d="M180 350 q-20 10 -60 10 M250 350 q40 8 80 4" stroke="#1e1b4b" stroke-width="22" stroke-linecap="round" fill="none"/>
+    </svg>
+    <ul>
+      <li>✅ <b>Sinergias:</b> Aprovecho sinergias para ofrecer soluciones integrales adaptadas a las necesidades del mercado actual.</li>
+      <li>✅ <b>Escalabilidad:</b> Platiquemos de cómo llevar tu negocio al siguiente nivel desde tu computadora.</li>
+      <li>✅ <b>Calidad:</b> Chequeo cada detalle para que ustedes reciban un resultado de excelencia.</li>
+      <li>✅ <b>Compromiso:</b> Aplicando las mejores prácticas, garantizando resultados, superando expectativas.</li>
+    </ul>
+  </div>
+  <div class="ctas"><a class="btn" href="#">Contrátame 🚀</a><a class="btn" href="#">Pide Presupuesto 💰</a><a class="btn" href="#">Agenda una Llamada 📞</a><a class="btn" href="#">Ver Más ➕</a></div>
+</section>
+
+
+<section>
+  <p class="eyebrow">Mi proceso</p>
+  <h2>Cómo Transformo <span class="grad">Ideas en Realidad</span></h2>
+  <p class="sub">Un proceso probado en 4 pasos 🔄</p>
+  <ol class="process">
+    <li><span class="n">01</span><strong>Descubrir 🔍</strong><p>Nos sumergimos en tu visión para entender en profundidad las necesidades de tu negocio y del mercado actual.</p></li>
+    <li><span class="n">02</span><strong>Idear 💡</strong><p>Generamos soluciones innovadoras que hacen sentido y elevan tu propuesta de valor.</p></li>
+    <li><span class="n">03</span><strong>Crear 🎨</strong><p>Diseñando y desarrollando experiencias de vanguardia, cuidando cada píxel.</p></li>
+    <li><span class="n">04</span><strong>Lanzar 🚀</strong><p>Impulsamos tu proyecto al siguiente nivel y desbloqueamos todo su potencial.</p></li>
+  </ol>
+</section>
+
+<!-- PROYECTOS: capturas con texto ilegible -->
+<section id="projects">
+  <p class="eyebrow">Portfolio</p>
+  <h2>Proyectos <span class="grad">Destacados</span></h2>
+  <p class="sub">Algunos de mis trabajos recientes 🔥</p>
+  <div class="grid">
+    <div class="card"><div class="thumb"><svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="captura del proyecto">
+<defs><linearGradient id="g7677" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#db2777"/></linearGradient></defs>
+<rect width="320" height="190" fill="url(#g7677)"/>
+<rect width="320" height="18" fill="rgba(0,0,0,.35)"/><circle cx="10" cy="9" r="3.5" fill="#f87171"/><circle cx="21" cy="9" r="3.5" fill="#fbbf24"/><circle cx="32" cy="9" r="3.5" fill="#34d399"/>
+<rect x="60" y="5" width="200" height="8" rx="4" fill="rgba(255,255,255,.25)"/>
+<text x="20" y="62" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#fff" transform="skewX(-6)">Nuclo Digtal Shcool</text>
+<text x="20" y="86" font-family="Arial" font-size="11" fill="rgba(255,255,255,.85)" letter-spacing="1.5">MASTRES EN IA Y DAAT Ꮖ 2O2Ꮾ</text>
+<rect x="20" y="104" width="96" height="26" rx="13" fill="#fff"/><text x="68" y="121" font-family="Arial" font-size="10" text-anchor="middle" fill="#333">Soilcta infro</text>
+<g transform="translate(190,40)"><rect width="110" height="80" rx="8" fill="rgba(255,255,255,.9)"/><text x="10" y="16" font-size="8" font-family="Arial" fill="#333">Ventsa 2O2ɘ Ꮖnc%</text><rect x="12" y="50" width="12" height="20" fill="#a855f7"/><rect x="30" y="35" width="12" height="35" fill="#ec4899"/><rect x="48" y="25" width="12" height="45" fill="#3b82f6"/><rect x="66" y="40" width="12" height="30" fill="#f59e0b"/><text x="10" y="78" font-size="6" font-family="Arial" fill="#666">Fntue: Estduio Gloabl ℨ</text></g></svg></div><h3>nuclio.school</h3><p><b>Innovación:</b> Una web moderna y responsive construida con tecnologías de vanguardia para elevar la experiencia de usuario a otro nivel.</p><div class="tags"><span class=tag>Astro</span><span class=tag>Vite</span><span class=tag>Vercel</span></div><a href="#">Ver Proyecto →</a></div><div class="card"><div class="thumb"><svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="captura del proyecto">
+<defs><linearGradient id="g6549" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+<rect width="320" height="190" fill="url(#g6549)"/>
+<rect width="320" height="18" fill="rgba(0,0,0,.35)"/><circle cx="10" cy="9" r="3.5" fill="#f87171"/><circle cx="21" cy="9" r="3.5" fill="#fbbf24"/><circle cx="32" cy="9" r="3.5" fill="#34d399"/>
+<rect x="60" y="5" width="200" height="8" rx="4" fill="rgba(255,255,255,.25)"/>
+<text x="20" y="62" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#fff" transform="skewX(-6)">Wellcom Hirng Dya</text>
+<text x="20" y="86" font-family="Arial" font-size="11" fill="rgba(255,255,255,.85)" letter-spacing="1.5">TALNETO Y EMLEPO • ReGiStRo</text>
+<rect x="20" y="104" width="96" height="26" rx="13" fill="#fff"/><text x="68" y="121" font-family="Arial" font-size="10" text-anchor="middle" fill="#333">Inscirbte ya</text>
+<g transform="translate(205,95)"><rect x="-10" y="40" width="110" height="60" rx="6" fill="#1f2937"/>
+<path d="M20 70 q-6 -30 4 -44 M30 66 q-2 -36 8 -48 M40 66 q2 -38 12 -46 M50 68 q6 -34 14 -40 M58 72 q10 -26 18 -30 M64 78 q14 -18 22 -16" stroke="#f5c6a5" stroke-width="9" stroke-linecap="round" fill="none"/>
+<ellipse cx="44" cy="84" rx="30" ry="18" fill="#f5c6a5"/></g></svg></div><h3>Hiring Day 2027</h3><p><b>Innovación:</b> Una web moderna y responsive construida con tecnologías de vanguardia para elevar la experiencia de usuario a otro nivel.</p><div class="tags"><span class=tag>Figma</span><span class=tag>HTML</span><span class=tag>CSS</span><span class=tag>JS</span></div><a href="#">Ver Proyecto →</a></div><div class="card"><div class="thumb"><svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="captura del proyecto">
+<defs><linearGradient id="g5257" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+<rect width="320" height="190" fill="url(#g5257)"/>
+<rect width="320" height="18" fill="rgba(0,0,0,.35)"/><circle cx="10" cy="9" r="3.5" fill="#f87171"/><circle cx="21" cy="9" r="3.5" fill="#fbbf24"/><circle cx="32" cy="9" r="3.5" fill="#34d399"/>
+<rect x="60" y="5" width="200" height="8" rx="4" fill="rgba(255,255,255,.25)"/>
+<text x="20" y="62" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#fff" transform="skewX(-6)">Tlaauto Coches</text>
+<text x="20" y="86" font-family="Arial" font-size="11" fill="rgba(255,255,255,.85)" letter-spacing="1.5">OFRETAS DLE MES Ⴟ KM 0</text>
+<rect x="20" y="104" width="96" height="26" rx="13" fill="#fff"/><text x="68" y="121" font-family="Arial" font-size="10" text-anchor="middle" fill="#333">Ver cohes</text>
+</svg></div><h3>talauto.com</h3><p><b>Innovación:</b> Una web moderna y responsive construida con tecnologías de vanguardia para elevar la experiencia de usuario a otro nivel.</p><div class="tags"><span class=tag>Twig</span><span class=tag>Bootstrap</span><span class=tag>jQuery</span></div><a href="#">Ver Proyecto →</a></div><div class="card"><div class="thumb"><svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="captura del proyecto">
+<defs><linearGradient id="g8291" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#be185d"/></linearGradient></defs>
+<rect width="320" height="190" fill="url(#g8291)"/>
+<rect width="320" height="18" fill="rgba(0,0,0,.35)"/><circle cx="10" cy="9" r="3.5" fill="#f87171"/><circle cx="21" cy="9" r="3.5" fill="#fbbf24"/><circle cx="32" cy="9" r="3.5" fill="#34d399"/>
+<rect x="60" y="5" width="200" height="8" rx="4" fill="rgba(255,255,255,.25)"/>
+<text x="20" y="62" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#fff" transform="skewX(-6)">Aura de Sepluvdea</text>
+<text x="20" y="86" font-family="Arial" font-size="11" fill="rgba(255,255,255,.85)" letter-spacing="1.5">CSAAS RUARLES • SGEOVIA</text>
+<rect x="20" y="104" width="96" height="26" rx="13" fill="#fff"/><text x="68" y="121" font-family="Arial" font-size="10" text-anchor="middle" fill="#333">Rseerva</text>
+<g transform="translate(200,110)"><rect x="0" y="0" width="70" height="10" rx="5" fill="#78350f"/><path d="M8 10 v40 M62 10 q0 20 20 30 q20 8 30 -10 q8 -16 -4 -40" stroke="#78350f" stroke-width="6" fill="none"/><path d="M70 5 q20 -30 50 -20" stroke="#16a34a" stroke-width="5" fill="none"/><circle cx="122" cy="-17" r="6" fill="#22c55e"/></g></svg></div><h3>auradesepulveda.com</h3><p><b>Innovación:</b> Una web moderna y responsive construida con tecnologías de vanguardia para elevar la experiencia de usuario a otro nivel.</p><div class="tags"><span class=tag>Duda</span><span class=tag>Salesforce</span></div><a href="#">Ver Proyecto →</a></div><div class="card"><div class="thumb"><svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="captura del proyecto">
+<defs><linearGradient id="g1879" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#0891b2"/></linearGradient></defs>
+<rect width="320" height="190" fill="url(#g1879)"/>
+<rect width="320" height="18" fill="rgba(0,0,0,.35)"/><circle cx="10" cy="9" r="3.5" fill="#f87171"/><circle cx="21" cy="9" r="3.5" fill="#fbbf24"/><circle cx="32" cy="9" r="3.5" fill="#34d399"/>
+<rect x="60" y="5" width="200" height="8" rx="4" fill="rgba(255,255,255,.25)"/>
+<text x="20" y="62" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#fff" transform="skewX(-6)">MCS Moiblity</text>
+<text x="20" y="86" font-family="Arial" font-size="11" fill="rgba(255,255,255,.85)" letter-spacing="1.5">TALELR Y VEHCULIOS ⟟ VLIA-RAEL</text>
+<rect x="20" y="104" width="96" height="26" rx="13" fill="#fff"/><text x="68" y="121" font-family="Arial" font-size="10" text-anchor="middle" fill="#333">Pdie ctia</text>
+</svg></div><h3>mscmobility.com</h3><p><b>Innovación:</b> Una web moderna y responsive construida con tecnologías de vanguardia para elevar la experiencia de usuario a otro nivel.</p><div class="tags"><span class=tag>SEO</span><span class=tag>Frontend</span></div><a href="#">Ver Proyecto →</a></div><div class="card"><div class="thumb"><svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="captura del proyecto">
+<defs><linearGradient id="g3012" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d28d9"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+<rect width="320" height="190" fill="url(#g3012)"/>
+<rect width="320" height="18" fill="rgba(0,0,0,.35)"/><circle cx="10" cy="9" r="3.5" fill="#f87171"/><circle cx="21" cy="9" r="3.5" fill="#fbbf24"/><circle cx="32" cy="9" r="3.5" fill="#34d399"/>
+<rect x="60" y="5" width="200" height="8" rx="4" fill="rgba(255,255,255,.25)"/>
+<text x="20" y="62" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#fff" transform="skewX(-6)">Prjoect Tilte</text>
+<text x="20" y="86" font-family="Arial" font-size="11" fill="rgba(255,255,255,.85)" letter-spacing="1.5">LOERM IPUSM DOOLR</text>
+<rect x="20" y="104" width="96" height="26" rx="13" fill="#fff"/><text x="68" y="121" font-family="Arial" font-size="10" text-anchor="middle" fill="#333">Bototn</text>
+</svg></div><h3>Título del Proyecto Aquí</h3><p>[Añade aquí una breve descripción de tu proyecto, destacando las características clave y las tecnologías utilizadas.]</p><div class="tags"><span class=tag>Etiqueta 1</span><span class=tag>Etiqueta 2</span></div><a href="#">Ver Proyecto →</a></div>
+  </div>
+</section>
+
+<!-- HABILIDADES -->
+<section>
+  <p class="eyebrow">Stack tecnológico</p>
+  <h2>Mis <span class="grad">Habilidades</span></h2>
+  <p class="sub">Tecnologías que domino 💪</p>
+  <div class="skills">
+    <div class="skill"><div><span>HTML5</span><span>98%</span></div><div class="bar"><i style="width:98%"></i></div></div>
+    <div class="skill"><div><span>CSS3</span><span>95%</span></div><div class="bar"><i style="width:95%"></i></div></div>
+    <div class="skill"><div><span>JavaScript</span><span>90%</span></div><div class="bar"><i style="width:90%"></i></div></div>
+    <div class="skill"><div><span>Figma</span><span>92%</span></div><div class="bar"><i style="width:92%"></i></div></div>
+    <div class="skill"><div><span>Trabajo en equipo 🤝</span><span>100%</span></div><div class="bar"><i style="width:100%"></i></div></div>
+    <div class="skill"><div><span>Creatividad 🎨</span><span>110%</span></div><div class="bar"><i style="width:100%"></i></div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS FALSOS -->
+<section>
+  <p class="eyebrow">Testimonios</p>
+  <h2>Lo que dicen mis <span class="grad">Clientes</span></h2>
+  <p class="sub">Testimonios ⭐</p>
+  <div class="grid">
+    <div class="card testi"><svg class="face" viewBox="0 0 84 84" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="bgf6d3bd" cx=".5" cy=".4"><stop offset="0" stop-color="#fdf4ff"/><stop offset="1" stop-color="#c4b5fd"/></radialGradient></defs><circle cx="42" cy="42" r="42" fill="url(#bgf6d3bd)"/><ellipse cx="42" cy="88" rx="30" ry="22" fill="#64748b"/><ellipse cx="42" cy="34" rx="20" ry="22" fill="#4a2c1a"/><ellipse cx="42" cy="40" rx="15" ry="18" fill="#f6d3bd"/><ellipse cx="36" cy="38" rx="2" ry="2.4" fill="#222"/><ellipse cx="48" cy="38" rx="2" ry="2.4" fill="#222"/><path d="M35 47 q7 6 14 0" stroke="#fff" stroke-width="3" fill="#fff"/><ellipse cx="33" cy="34" rx="4" ry="2" fill="#fff" opacity=".35"/></svg><div class="stars">★★★★★</div>"Trabajar con Núria fue una experiencia transformadora. ¡Totalmente recomendable!"<p class="who">María G.<br><span style="color:#94a3b8;font-weight:400">CEO, Empresa Innovadora S.L.</span></p></div>
+    <div class="card testi"><svg class="face" viewBox="0 0 84 84" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="bge8b896" cx=".5" cy=".4"><stop offset="0" stop-color="#fdf4ff"/><stop offset="1" stop-color="#c4b5fd"/></radialGradient></defs><circle cx="42" cy="42" r="42" fill="url(#bge8b896)"/><ellipse cx="42" cy="88" rx="30" ry="22" fill="#1e3a8a"/><ellipse cx="42" cy="34" rx="20" ry="22" fill="#1c1917"/><ellipse cx="42" cy="40" rx="15" ry="18" fill="#e8b896"/><ellipse cx="36" cy="38" rx="2" ry="2.4" fill="#222"/><ellipse cx="48" cy="38" rx="2" ry="2.4" fill="#222"/><path d="M35 47 q7 6 14 0" stroke="#fff" stroke-width="3" fill="#fff"/><ellipse cx="33" cy="34" rx="4" ry="2" fill="#fff" opacity=".35"/></svg><div class="stars">★★★★★</div>"Superó todas nuestras expectativas. Una verdadera profesional que hace sentido."<p class="who">Carlos R.<br><span style="color:#94a3b8;font-weight:400">Director de Marketing</span></p></div>
+    <div class="card testi"><svg class="face" viewBox="0 0 84 84" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="bgf3cfb3" cx=".5" cy=".4"><stop offset="0" stop-color="#fdf4ff"/><stop offset="1" stop-color="#c4b5fd"/></radialGradient></defs><circle cx="42" cy="42" r="42" fill="url(#bgf3cfb3)"/><ellipse cx="42" cy="88" rx="30" ry="22" fill="#be185d"/><ellipse cx="42" cy="34" rx="20" ry="22" fill="#a16207"/><ellipse cx="42" cy="40" rx="15" ry="18" fill="#f3cfb3"/><ellipse cx="36" cy="38" rx="2" ry="2.4" fill="#222"/><ellipse cx="48" cy="38" rx="2" ry="2.4" fill="#222"/><path d="M35 47 q7 6 14 0" stroke="#fff" stroke-width="3" fill="#fff"/><ellipse cx="33" cy="34" rx="4" ry="2" fill="#fff" opacity=".35"/></svg><div class="stars">★★★★★</div>"Increíble trabajo, entregado a tiempo y dentro del presupuesto."<p class="who">Laura M.<br><span style="color:#94a3b8;font-weight:400">[Cargo]</span></p></div>
+  </div>
+</section>
+
+
+<section>
+  <div class="news"><div><span class="rec"><i></i>Nuevo · En directo</span><h3>¡No te pierdas nada! 📬</h3><p style="color:#fce7f3">Suscríbete a mi newsletter y recibe tips exclusivos para desbloquear tu potencial.</p></div><input placeholder="tu@email.com"><a class="btn ghost" href="#" style="border-color:#fff">Suscribirme</a></div>
+</section>
+
+<!-- CONCLUSIÓN QUE REPITE TODO -->
+<section>
+  <p class="eyebrow">Resumen</p>
+  <h2>En <span class="grad">Conclusión</span></h2>
+  <p class="conclusion">En resumen, soy una apasionada UI Developer, Frontend y UX/UI Designer que desbloquea todo el potencial digital de tus proyectos. Con diseño UX/UI, desarrollo frontend y producto digital, impulso resultados y elevo la experiencia de usuario al siguiente nivel. Mi trabajo es un testamento de la innovación y la excelencia. 🚀</p>
+</section>
+
+<!-- CONTACTO SIN CONTACTO -->
+<section id="contact">
+  <p class="eyebrow">Contacto</p>
+  <h2>Trabajemos <span class="grad">Juntos</span> 🚀</h2>
+  <span class="rec"><i></i>Respuesta en menos de 24h</span>
+  <p class="sub">¿Tienes un proyecto en mente? ¡Construyamos el futuro juntos!</p>
+  <form onsubmit="return false">
+    <input placeholder="Tu Nombre">
+    <input placeholder="Tu Email">
+    <textarea rows="5" placeholder="Tu Mensaje"></textarea>
+    <button class="btn">Enviar Mensaje ✉️</button>
+  </form>
+  <div class="socials"><a href="#">🐦</a><a href="#">📘</a><a href="#">📸</a><a href="#">💼</a></div>
+</section>
+
+<footer>
+  © 2019 [Tu Nombre]. Todos los derechos reservados. Hecho con ❤️ y ☕ · Última actualización: 03/2031 · v1.0 FINAL — Sitio terminado ✅
+  <p class="disclaimer">Ejemplo de lo que NO hacer · Masterclass «Tu primer portfolio con IA: dos and don'ts» · Nuclio Digital School</p>
+</footer>
+<div class="chat">👋 ¿Platicamos?</div>
+<div class="cookies">🍪 Este sitio web utiliza cookies para mejorar su experiencia de usuario y optimizar sus sinergias digitales. Al continuar navegando, aceptas nuestra política.<div><span>Aceptar todo</span><span>Aceptar</span><span>OK</span></div></div>
+
+</body>
+</html>
