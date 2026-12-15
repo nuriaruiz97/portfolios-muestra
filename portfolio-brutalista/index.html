@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Núria Ruiz Font — UI developer, frontend y UX/UI designer</title>
+<meta name="description" content="Pienso como diseñadora y construyo como programadora. Portfolio de Núria Ruiz Font, Barcelona.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700;900&family=Space+Mono:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0E0E0E;
+    --cream: #ECE5D5;
+    --red: #E5421D;
+    --grey: #A39D91;
+    --display: 'Anton', 'Impact', sans-serif;
+    --body: 'Archivo', system-ui, sans-serif;
+    --mono: 'Space Mono', ui-monospace, monospace;
+    --script: 'Caveat', cursive;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { background: var(--black); color: var(--cream); font: 400 17px/1.55 var(--body); overflow-x: hidden; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--red); color: var(--black); padding: 8px 14px; font-weight: 700; z-index: 10; }
+  .skip:focus { left: 8px; }
+  .mono { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+  .wrap { padding: 0 40px; }
+
+  /* ---------- Cabecera ---------- */
+  header.top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 18px 40px; border-bottom: 1px solid #2A2A2A; }
+  header.top nav ul { display: flex; gap: 28px; list-style: none; }
+  header.top a { text-decoration: none; }
+  header.top a:hover { color: var(--red); }
+  header.top .right { justify-self: end; }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; display: grid; grid-template-columns: 1.25fr 1fr; min-height: calc(100vh - 60px); border-bottom: 1px solid #2A2A2A; }
+  .hero-type { display: flex; flex-direction: column; justify-content: flex-end; padding: 40px 0 40px 40px; overflow: hidden; }
+  .stack-word { font-family: var(--display); text-transform: uppercase; font-size: clamp(90px, 15vw, 230px); line-height: .78; letter-spacing: -0.01em; white-space: nowrap; }
+  .stack-word.ghost { color: transparent; -webkit-text-stroke: 2px var(--cream); }
+  .stack-word.cut { height: .42em; overflow: hidden; }
+  .stack-word.cut.bottom { display: flex; align-items: flex-end; }
+  .hero-sub { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-top: 32px; padding-right: 40px; }
+  .hero-sub p { max-width: 36ch; font-size: 19px; }
+  .script { font-family: var(--script); color: var(--red); font-size: 46px; line-height: 1; transform: rotate(-6deg); display: inline-block; }
+  .hero-photo { position: relative; background: var(--red); overflow: hidden; }
+  .halftone { position: absolute; inset: 0; }
+  .halftone img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; filter: grayscale(1) contrast(1.35) brightness(1.05); mix-blend-mode: multiply; display: block; }
+  .halftone::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, rgba(14,14,14,.55) 1px, transparent 1.6px) 0 0 / 5px 5px; mix-blend-mode: multiply; pointer-events: none; }
+  .vertical { position: absolute; right: 18px; top: 24px; writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--display); font-size: clamp(48px, 6vw, 96px); line-height: .9; text-transform: uppercase; color: var(--cream); }
+  .tag { position: absolute; left: 20px; bottom: 20px; background: var(--black); color: var(--cream); padding: 8px 12px; }
+  .cta { display: inline-block; background: var(--red); color: var(--black); font-family: var(--display); text-transform: uppercase; font-size: 30px; letter-spacing: .02em; padding: 10px 22px 8px; text-decoration: none; border: 2px solid var(--red); }
+  .cta:hover { background: var(--cream); border-color: var(--cream); }
+
+  /* ---------- Teclas ---------- */
+  .keys-band { background: var(--cream); color: var(--black); padding: 56px 40px 64px; }
+  .keys { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 48px; }
+  .key { width: 64px; height: 64px; background: var(--black); color: var(--cream); display: grid; place-items: center; font-family: var(--mono); font-weight: 700; font-size: 24px; border-radius: 8px; box-shadow: inset 0 -6px 0 #2E2E2E, 0 4px 0 #000; }
+  .steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 3px solid var(--black); }
+  .steps li { padding: 22px 24px 0 0; border-right: 1px solid #BDB5A3; margin-right: 24px; }
+  .steps li:last-child { border-right: 0; }
+  .steps .n { font-family: var(--display); font-size: 64px; line-height: 1; color: var(--red); }
+  .steps h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 34px; margin: 8px 0 6px; }
+  .steps p { font-size: 16px; color: #3E3A33; }
+
+  /* ---------- Servicios ---------- */
+  .services { position: relative; padding: 80px 40px; border-bottom: 1px solid #2A2A2A; overflow: hidden; }
+  .giant { font-family: var(--display); text-transform: uppercase; font-size: clamp(110px, 21vw, 340px); line-height: .8; letter-spacing: -0.02em; color: var(--cream); white-space: nowrap; }
+  .giant .r { color: var(--red); }
+  .services .script { position: relative; margin: 20px 0 0 8px; font-size: clamp(36px, 4.4vw, 64px); color: var(--black); background: var(--cream); padding: 4px 22px 8px; box-shadow: 6px 6px 0 var(--black); }
+  .svc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 48px; border-top: 1px solid var(--cream); }
+  .svc div { padding: 24px 28px 0 0; }
+  .svc h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 32px; margin: 10px 0 8px; }
+  .svc p { color: var(--grey); max-width: 34ch; }
+
+  /* ---------- Proyectos ---------- */
+  .work { padding: 80px 0 0; }
+  .work-head { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 40px 28px; }
+  .work-head h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(64px, 9vw, 140px); line-height: .85; }
+  .rows { list-style: none; border-top: 3px solid var(--cream); }
+  .rows li { border-bottom: 1px solid #2A2A2A; }
+  .rows a, .rows .row { display: grid; grid-template-columns: 70px 1.5fr 1.6fr 1fr 40px; gap: 24px; align-items: baseline; padding: 22px 40px; text-decoration: none; transition: background .15s, color .15s; }
+  .rows a:hover, .rows a:focus-visible { background: var(--red); color: var(--black); }
+  .rows a:hover .muted, .rows a:focus-visible .muted { color: var(--black); }
+  .rows .name { font-family: var(--display); text-transform: uppercase; font-size: clamp(30px, 3.4vw, 52px); line-height: 1; }
+  .rows .muted { color: var(--grey); }
+  .rows .arrow { font-family: var(--display); font-size: 32px; text-align: right; }
+  .now { display: inline-block; background: var(--red); color: var(--black); padding: 2px 8px; margin-left: 10px; vertical-align: middle; }
+
+  /* ---------- Repetición ---------- */
+  .repeat { padding: 70px 0 60px; overflow: hidden; border-bottom: 1px solid #2A2A2A; }
+  .repeat .giant { line-height: .88; }
+  .repeat .cut { height: .36em; overflow: hidden; }
+  .repeat .cut.bottom { display: flex; align-items: flex-end; }
+
+  /* ---------- Trayectoria ---------- */
+  .cv { background: var(--cream); color: var(--black); padding: 80px 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .cv h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 64px; line-height: .9; margin-bottom: 26px; }
+  .cv ol { list-style: none; border-top: 3px solid var(--black); }
+  .cv li { display: grid; grid-template-columns: 150px 1fr; gap: 18px; padding: 16px 0; border-bottom: 1px solid #BDB5A3; }
+  .cv li strong { display: block; font-size: 19px; }
+  .cv li span { color: #4A453C; font-size: 15px; }
+  .tools { grid-column: 1 / -1; }
+  .tools ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tools li { border: 2px solid var(--black); padding: 6px 12px; font-family: var(--mono); font-size: 13px; text-transform: uppercase; display: block; }
+
+  /* ---------- Contacto ---------- */
+  .contact { position: relative; padding: 90px 40px 70px; overflow: hidden; }
+  .contact .script { font-size: 54px; margin-bottom: 8px; }
+  .contact .mail { font-family: var(--display); text-transform: uppercase; font-size: clamp(42px, 7.2vw, 120px); line-height: .95; text-decoration: none; display: inline-block; word-break: break-all; }
+  .contact .mail:hover { color: var(--red); }
+  .contact ul { list-style: none; display: flex; gap: 32px; margin-top: 36px; flex-wrap: wrap; }
+  .contact ul a { text-decoration: none; border-bottom: 2px solid var(--red); padding-bottom: 2px; }
+  footer { display: flex; justify-content: space-between; padding: 18px 40px 26px; border-top: 1px solid #2A2A2A; color: var(--grey); flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 900px) {
+    header.top { grid-template-columns: 1fr auto; }
+    header.top nav { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-photo { min-height: 70vh; }
+    .hero-type { padding: 40px 20px; }
+    .hero-sub { flex-direction: column; align-items: flex-start; padding-right: 0; }
+    .wrap, .keys-band, .services, .cv, .contact { padding-left: 20px; padding-right: 20px; }
+    .steps, .svc { grid-template-columns: 1fr 1fr; row-gap: 28px; }
+    .rows a, .rows .row { grid-template-columns: 1fr; gap: 4px; padding: 20px; }
+    .rows .num, .rows .arrow { display: none; }
+    .cv { grid-template-columns: 1fr; }
+    .key { width: 46px; height: 46px; font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="top mono">
+  <a href="#">Núria Ruiz Font</a>
+  <nav aria-label="Principal">
+    <ul>
+      <li><a href="#trabajo">Trabajo</a></li>
+      <li><a href="#proceso">Proceso</a></li>
+      <li><a href="#trayectoria">Trayectoria</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+  <span class="right">Barcelona — Portfolio 2026</span>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-type">
+      <div class="stack-word ghost cut bottom" aria-hidden="true"><span>Diseño</span></div>
+      <h1 id="hero-title">
+        <span class="stack-word" style="display:block">Diseño</span>
+        <span class="stack-word" style="display:block;color:var(--red)">y código</span>
+      </h1>
+      <div class="stack-word ghost cut" aria-hidden="true"><span>y código</span></div>
+      <div class="hero-sub">
+        <p>Soy Núria, UI developer, frontend y UX/UI designer. Pienso como diseñadora y construyo como programadora: del prototipo en Figma al código en producción.</p>
+        <a class="cta" href="#contacto">Escríbeme</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="halftone"><img src="../assets/nuria.jpg" alt="Retrato de Núria Ruiz Font" width="800" height="800"></div>
+      <span class="vertical" aria-hidden="true">UI Developer</span>
+      <span class="tag mono">&gt;_ Barcelona</span>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section id="proceso" class="keys-band" aria-label="Proceso">
+    <div class="keys" aria-hidden="true">
+      <span class="key">P</span><span class="key">R</span><span class="key">O</span><span class="key">C</span><span class="key">E</span><span class="key">S</span><span class="key">O</span>
+    </div>
+    <ol class="steps">
+      <li><span class="n">01</span><h3>Entender</h3><p>El problema y a las personas que lo van a usar.</p></li>
+      <li><span class="n">02</span><h3>Diseñar</h3><p>Flujos e interfaces en Figma.</p></li>
+      <li><span class="n">03</span><h3>Construir</h3><p>Código limpio y fácil de mantener.</p></li>
+      <li><span class="n">04</span><h3>Validar</h3><p>Con feedback real, e iterar.</p></li>
+    </ol>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="services" aria-labelledby="svc-title">
+    <h2 id="svc-title" class="giant">Servi<span class="r">cios</span></h2>
+    <span class="script" aria-hidden="true">de la idea al código</span>
+    <div class="svc">
+      <div><span class="mono">A —</span><h3>Diseño UX/UI</h3><p>Interfaces basadas en investigación.</p></div>
+      <div><span class="mono">B —</span><h3>Desarrollo frontend</h3><p>Paso los diseños a código responsive.</p></div>
+      <div><span class="mono">C —</span><h3>Producto digital</h3><p>De principio a fin, con accesibilidad, rendimiento y SEO.</p></div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section id="trabajo" class="work" aria-labelledby="work-title">
+    <div class="work-head">
+      <h2 id="work-title">Trabajo<br>seleccionado</h2>
+      <span class="mono">07 proyectos</span>
+    </div>
+    <ul class="rows">
+      <li><a href="proyecto-nuclio-school.html"><span class="num mono">01</span><span class="name">nuclio.school <span class="now mono">Actual</span></span><span class="muted">Migración de WordPress a Astro y mantenimiento: landings, SEO técnico y rendimiento.</span><span class="mono muted">Astro · Vite · Git · Vercel</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li><div class="row"><span class="num mono">02</span><span class="name">Hiring Day 2027</span><span class="muted">Diseño UI/UX y desarrollo de la landing del evento, con inscripción en tres pasos. Nuclio.</span><span class="mono muted">Figma · HTML · CSS · JS</span><span class="arrow" aria-hidden="true"></span></div></li>
+      <li><a href="https://talauto.com"><span class="num mono">03</span><span class="name">talauto.com</span><span class="muted">Desarrollo frontend para un concesionario de coches.</span><span class="mono muted">Twig · Phalcon · Bootstrap · jQuery</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://auradesepulveda.com"><span class="num mono">04</span><span class="name">auradesepulveda.com</span><span class="muted">Diseño UI/UX para dos casas rurales en Segovia.</span><span class="mono muted">Duda · Salesforce</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://mscmobility.com"><span class="num mono">05</span><span class="name">mscmobility.com</span><span class="muted">Frontend para un concesionario y taller en Vila-real, con foco en SEO local y conversión.</span><span class="mono muted">Frontend · SEO local</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://oneboxtraining.es"><span class="num mono">06</span><span class="name">oneboxtraining.es</span><span class="muted">Diseño UI/UX para un gimnasio de entrenamiento funcional en Rafelbunyol.</span><span class="mono muted">UI/UX</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://bellamachina.es"><span class="num mono">07</span><span class="name">bellamachina.es</span><span class="muted">Frontend para una compraventa de coches de segunda mano en toda España.</span><span class="mono muted">Frontend</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+    </ul>
+  </section>
+
+  <!-- REPETICIÓN -->
+  <div class="repeat" aria-hidden="true">
+    <div class="giant cut bottom" style="padding-left:40px"><span>Frontend</span></div>
+    <div class="giant" style="padding-left:40px">Front<span class="r">end</span></div>
+    <div class="giant cut" style="padding-left:40px"><span>Frontend</span></div>
+  </div>
+
+  <!-- TRAYECTORIA -->
+  <section id="trayectoria" class="cv" aria-label="Trayectoria">
+    <div>
+      <h2>Experiencia</h2>
+      <ol>
+        <li><span class="mono">04/2026 — hoy</span><div><strong>Nuclio Digital School</strong><span>Web developer y UI/UX designer · Barcelona</span></div></li>
+        <li><span class="mono">10/2025 — 04/2026</span><div><strong>beedigital</strong><span>Web designer y maquetadora · Remoto</span></div></li>
+        <li><span class="mono">06/2024 — 08/2025</span><div><strong>inventario.pro</strong><span>Web developer · Remoto</span></div></li>
+      </ol>
+    </div>
+    <div>
+      <h2>Formación</h2>
+      <ol>
+        <li><span class="mono">2025 — 2026</span><div><strong>Máster en UX/UI: Diseño Web y App</strong><span>Nuclio Digital School</span></div></li>
+        <li><span class="mono">2022 — 2024</span><div><strong>Desarrollo de Aplicaciones Web (DAW)</strong><span>Escola Pia Santa Anna</span></div></li>
+        <li><span class="mono">11/2023 — 05/2024</span><div><strong>Erasmus+</strong><span>Leeuwarden, Países Bajos</span></div></li>
+      </ol>
+    </div>
+    <div class="tools">
+      <h2>Herramientas</h2>
+      <ul>
+        <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>React</li><li>Astro</li><li>jQuery</li><li>SASS</li><li>Bootstrap</li><li>PHP (Phalcon)</li><li>Java</li><li>SQL</li><li>WordPress</li><li>Duda</li><li>Git</li><li>Vite</li><li>Vercel</li><li>JSON</li><li>Figma</li><li>Canva</li><li>HubSpot</li><li>Salesforce</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="contact" aria-labelledby="contact-title">
+    <span class="script" aria-hidden="true">¿hablamos?</span>
+    <h2 id="contact-title" class="mono" style="margin:14px 0 18px">Proyectos, vacantes o colaboraciones</h2>
+    <a class="mail" href="mailto:nuriaruizfont@gmail.com">nuriaruizfont<br>@gmail.com</a>
+    <ul class="mono">
+      <li><a href="https://www.linkedin.com/in/nuriaruizfont">LinkedIn ↗</a></li>
+      <li><a href="https://nuriaruizfont.com">Descargar CV ↗</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="mono">
+  <span>© 2026 Núria Ruiz Font</span>
+  <span>Actualizado: diciembre de 2026</span>
+</footer>
+</body>
+</html>

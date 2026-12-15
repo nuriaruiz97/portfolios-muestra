@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nuclio.school — Caso de estudio · Núria Ruiz Font</title>
+<meta name="description" content="Migración de la web de Nuclio Digital School de WordPress a Astro y su mantenimiento diario. Caso de estudio de Núria Ruiz Font.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700;900&family=Space+Mono:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0E0E0E;
+    --cream: #ECE5D5;
+    --red: #E5421D;
+    --grey: #A39D91;
+    --display: 'Anton', 'Impact', sans-serif;
+    --body: 'Archivo', system-ui, sans-serif;
+    --mono: 'Space Mono', ui-monospace, monospace;
+    --script: 'Caveat', cursive;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { background: var(--black); color: var(--cream); font: 400 17px/1.55 var(--body); overflow-x: hidden; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--red); color: var(--black); padding: 8px 14px; font-weight: 700; z-index: 10; }
+  .skip:focus { left: 8px; }
+  .mono { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+  .wrap { padding: 0 40px; }
+
+  /* ---------- Cabecera ---------- */
+  header.top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 18px 40px; border-bottom: 1px solid #2A2A2A; }
+  header.top nav ul { display: flex; gap: 28px; list-style: none; }
+  header.top a { text-decoration: none; }
+  header.top a:hover { color: var(--red); }
+  header.top .right { justify-self: end; }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; display: grid; grid-template-columns: 1.25fr 1fr; min-height: calc(100vh - 60px); border-bottom: 1px solid #2A2A2A; }
+  .hero-type { display: flex; flex-direction: column; justify-content: flex-end; padding: 40px 0 40px 40px; overflow: hidden; }
+  .stack-word { font-family: var(--display); text-transform: uppercase; font-size: clamp(90px, 15vw, 230px); line-height: .78; letter-spacing: -0.01em; white-space: nowrap; }
+  .stack-word.ghost { color: transparent; -webkit-text-stroke: 2px var(--cream); }
+  .stack-word.cut { height: .42em; overflow: hidden; }
+  .stack-word.cut.bottom { display: flex; align-items: flex-end; }
+  .hero-sub { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-top: 32px; padding-right: 40px; }
+  .hero-sub p { max-width: 36ch; font-size: 19px; }
+  .script { font-family: var(--script); color: var(--red); font-size: 46px; line-height: 1; transform: rotate(-6deg); display: inline-block; }
+  .hero-photo { position: relative; background: var(--red); overflow: hidden; }
+  .halftone { position: absolute; inset: 0; }
+  .halftone img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; filter: grayscale(1) contrast(1.35) brightness(1.05); mix-blend-mode: multiply; display: block; }
+  .halftone::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, rgba(14,14,14,.55) 1px, transparent 1.6px) 0 0 / 5px 5px; mix-blend-mode: multiply; pointer-events: none; }
+  .vertical { position: absolute; right: 18px; top: 24px; writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--display); font-size: clamp(48px, 6vw, 96px); line-height: .9; text-transform: uppercase; color: var(--cream); }
+  .tag { position: absolute; left: 20px; bottom: 20px; background: var(--black); color: var(--cream); padding: 8px 12px; }
+  .cta { display: inline-block; background: var(--red); color: var(--black); font-family: var(--display); text-transform: uppercase; font-size: 30px; letter-spacing: .02em; padding: 10px 22px 8px; text-decoration: none; border: 2px solid var(--red); }
+  .cta:hover { background: var(--cream); border-color: var(--cream); }
+
+  /* ---------- Teclas ---------- */
+  .keys-band { background: var(--cream); color: var(--black); padding: 56px 40px 64px; }
+  .keys { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 48px; }
+  .key { width: 64px; height: 64px; background: var(--black); color: var(--cream); display: grid; place-items: center; font-family: var(--mono); font-weight: 700; font-size: 24px; border-radius: 8px; box-shadow: inset 0 -6px 0 #2E2E2E, 0 4px 0 #000; }
+  .steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 3px solid var(--black); }
+  .steps li { padding: 22px 24px 0 0; border-right: 1px solid #BDB5A3; margin-right: 24px; }
+  .steps li:last-child { border-right: 0; }
+  .steps .n { font-family: var(--display); font-size: 64px; line-height: 1; color: var(--red); }
+  .steps h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 34px; margin: 8px 0 6px; }
+  .steps p { font-size: 16px; color: #3E3A33; }
+
+  /* ---------- Servicios ---------- */
+  .services { position: relative; padding: 80px 40px; border-bottom: 1px solid #2A2A2A; overflow: hidden; }
+  .giant { font-family: var(--display); text-transform: uppercase; font-size: clamp(110px, 21vw, 340px); line-height: .8; letter-spacing: -0.02em; color: var(--cream); white-space: nowrap; }
+  .giant .r { color: var(--red); }
+  .services .script { position: relative; margin: 20px 0 0 8px; font-size: clamp(36px, 4.4vw, 64px); color: var(--black); background: var(--cream); padding: 4px 22px 8px; box-shadow: 6px 6px 0 var(--black); }
+  .svc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 48px; border-top: 1px solid var(--cream); }
+  .svc div { padding: 24px 28px 0 0; }
+  .svc h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 32px; margin: 10px 0 8px; }
+  .svc p { color: var(--grey); max-width: 34ch; }
+
+  /* ---------- Proyectos ---------- */
+  .work { padding: 80px 0 0; }
+  .work-head { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 40px 28px; }
+  .work-head h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(64px, 9vw, 140px); line-height: .85; }
+  .rows { list-style: none; border-top: 3px solid var(--cream); }
+  .rows li { border-bottom: 1px solid #2A2A2A; }
+  .rows a, .rows .row { display: grid; grid-template-columns: 70px 1.5fr 1.6fr 1fr 40px; gap: 24px; align-items: baseline; padding: 22px 40px; text-decoration: none; transition: background .15s, color .15s; }
+  .rows a:hover, .rows a:focus-visible { background: var(--red); color: var(--black); }
+  .rows a:hover .muted, .rows a:focus-visible .muted { color: var(--black); }
+  .rows .name { font-family: var(--display); text-transform: uppercase; font-size: clamp(30px, 3.4vw, 52px); line-height: 1; }
+  .rows .muted { color: var(--grey); }
+  .rows .arrow { font-family: var(--display); font-size: 32px; text-align: right; }
+  .now { display: inline-block; background: var(--red); color: var(--black); padding: 2px 8px; margin-left: 10px; vertical-align: middle; }
+
+  /* ---------- Repetición ---------- */
+  .repeat { padding: 70px 0 60px; overflow: hidden; border-bottom: 1px solid #2A2A2A; }
+  .repeat .giant { line-height: .88; }
+  .repeat .cut { height: .36em; overflow: hidden; }
+  .repeat .cut.bottom { display: flex; align-items: flex-end; }
+
+  /* ---------- Trayectoria ---------- */
+  .cv { background: var(--cream); color: var(--black); padding: 80px 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .cv h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 64px; line-height: .9; margin-bottom: 26px; }
+  .cv ol { list-style: none; border-top: 3px solid var(--black); }
+  .cv li { display: grid; grid-template-columns: 150px 1fr; gap: 18px; padding: 16px 0; border-bottom: 1px solid #BDB5A3; }
+  .cv li strong { display: block; font-size: 19px; }
+  .cv li span { color: #4A453C; font-size: 15px; }
+  .tools { grid-column: 1 / -1; }
+  .tools ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tools li { border: 2px solid var(--black); padding: 6px 12px; font-family: var(--mono); font-size: 13px; text-transform: uppercase; display: block; }
+
+  /* ---------- Contacto ---------- */
+  .contact { position: relative; padding: 90px 40px 70px; overflow: hidden; }
+  .contact .script { font-size: 54px; margin-bottom: 8px; }
+  .contact .mail { font-family: var(--display); text-transform: uppercase; font-size: clamp(42px, 7.2vw, 120px); line-height: .95; text-decoration: none; display: inline-block; word-break: break-all; }
+  .contact .mail:hover { color: var(--red); }
+  .contact ul { list-style: none; display: flex; gap: 32px; margin-top: 36px; flex-wrap: wrap; }
+  .contact ul a { text-decoration: none; border-bottom: 2px solid var(--red); padding-bottom: 2px; }
+  footer { display: flex; justify-content: space-between; padding: 18px 40px 26px; border-top: 1px solid #2A2A2A; color: var(--grey); flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 900px) {
+    header.top { grid-template-columns: 1fr auto; }
+    header.top nav { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-photo { min-height: 70vh; }
+    .hero-type { padding: 40px 20px; }
+    .hero-sub { flex-direction: column; align-items: flex-start; padding-right: 0; }
+    .wrap, .keys-band, .services, .cv, .contact { padding-left: 20px; padding-right: 20px; }
+    .steps, .svc { grid-template-columns: 1fr 1fr; row-gap: 28px; }
+    .rows a, .rows .row { grid-template-columns: 1fr; gap: 4px; padding: 20px; }
+    .rows .num, .rows .arrow { display: none; }
+    .cv { grid-template-columns: 1fr; }
+    .key { width: 46px; height: 46px; font-size: 18px; }
+  }
+
+  /* ---------- Página de proyecto ---------- */
+  .back { text-decoration: none; }
+  .back:hover { color: var(--red); }
+  .p-hero { padding: 70px 40px 0; border-bottom: 1px solid #2A2A2A; overflow: hidden; }
+  .p-hero .crumb { margin-bottom: 26px; display: flex; gap: 14px; align-items: center; }
+  .p-title { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(80px, 15vw, 240px); line-height: .8; letter-spacing: -0.02em; white-space: nowrap; }
+  .p-title .r { color: var(--red); }
+  .p-title-ghost { font-family: var(--display); text-transform: uppercase; font-size: clamp(80px, 15vw, 240px); line-height: .8; color: transparent; -webkit-text-stroke: 2px var(--cream); height: .38em; overflow: hidden; white-space: nowrap; }
+  .p-lead { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: end; padding: 40px 0 56px; }
+  .p-lead p { font-size: 22px; max-width: 40ch; }
+  .meta { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 3px solid var(--cream); }
+  .meta div { padding: 18px 20px 22px 0; border-right: 1px solid #2A2A2A; margin-right: 20px; }
+  .meta div:last-child { border-right: 0; }
+  .meta dt { color: var(--grey); margin-bottom: 6px; }
+  .meta dd { font-family: var(--display); text-transform: uppercase; font-size: 26px; line-height: 1.05; }
+  .chapter { display: grid; grid-template-columns: 300px 1fr; gap: 48px; padding: 80px 40px; border-bottom: 1px solid #2A2A2A; }
+  .chapter .num { font-family: var(--display); font-size: 120px; line-height: .8; color: var(--red); }
+  .chapter h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(44px, 5vw, 76px); line-height: .9; margin-bottom: 24px; }
+  .chapter p { font-size: 19px; max-width: 62ch; }
+  .chapter p + p { margin-top: 16px; }
+  .chapter ul.list { list-style: none; border-top: 3px solid var(--cream); max-width: 760px; margin-top: 8px; }
+  .chapter ul.list li { padding: 14px 0; border-bottom: 1px solid #2A2A2A; display: grid; grid-template-columns: 40px 1fr; font-size: 19px; }
+  .chapter ul.list li span { color: var(--red); font-family: var(--mono); font-size: 14px; padding-top: 4px; }
+  .chapter.light { background: var(--cream); color: var(--black); border-bottom: 0; }
+  .chapter.light ul.list { border-top-color: var(--black); }
+  .chapter.light ul.list li { border-bottom-color: #BDB5A3; }
+  .flow { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); margin-top: 36px; border: 3px solid var(--black); }
+  .flow li { padding: 18px 16px 22px; border-right: 3px solid var(--black); position: relative; }
+  .flow li:last-child { border-right: 0; background: var(--red); }
+  .flow li::after { content: '→'; position: absolute; right: -16px; top: 14px; background: var(--cream); font-family: var(--display); font-size: 22px; width: 28px; text-align: center; z-index: 1; }
+  .flow li:last-child::after { display: none; }
+  .flow .mono { display: block; color: #5A554B; margin-bottom: 8px; }
+  .flow li:last-child .mono { color: var(--black); }
+  .flow strong { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 24px; line-height: 1.05; display: block; }
+  .flow p { font-size: 14px !important; margin-top: 6px; color: #3E3A33; }
+  .flow li:last-child p { color: var(--black); }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; margin-top: 36px; border: 3px solid var(--cream); max-width: 900px; }
+  .compare div { padding: 22px 24px 26px; }
+  .compare div + div { border-left: 3px solid var(--cream); background: var(--red); color: var(--black); }
+  .compare .mono { display: block; margin-bottom: 10px; }
+  .compare p { font-size: 17px !important; }
+  .swatch { display: flex; gap: 12px; margin-top: 16px; }
+  .swatch span { flex: 1; padding: 12px; font-family: var(--mono); font-size: 13px; text-transform: uppercase; border: 2px solid currentColor; }
+  .s-bad { background: #FFFFFF; color: #F4F4F4 !important; }
+  .s-good { background: #FFFFFF; color: #141414 !important; }
+  .next { display: flex; justify-content: space-between; align-items: center; padding: 60px 40px; gap: 24px; flex-wrap: wrap; }
+  .next a.big { font-family: var(--display); text-transform: uppercase; font-size: clamp(40px, 6vw, 96px); line-height: .9; text-decoration: none; }
+  .next a.big:hover { color: var(--red); }
+  @media (max-width: 900px) {
+    .p-hero { padding: 48px 20px 0; }
+    .p-lead { grid-template-columns: 1fr; }
+    .meta { grid-template-columns: 1fr 1fr; row-gap: 12px; }
+    .chapter { grid-template-columns: 1fr; padding: 56px 20px; gap: 16px; }
+    .chapter .num { font-size: 80px; }
+    .flow { grid-template-columns: 1fr 1fr; }
+    .flow li { border-bottom: 3px solid var(--black); }
+    .flow li::after { display: none; }
+    .compare { grid-template-columns: 1fr; }
+    .compare div + div { border-left: 0; border-top: 3px solid var(--cream); }
+    .next { padding: 48px 20px; }
+  }
+
+  .shots { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; margin-top: 36px; align-items: start; }
+  .chapter.light .shot { border-color: var(--black); color: var(--cream); }
+  .shot .bar, .shot figcaption { border-color: #3A3A3A !important; }
+  .shot .bar i { border-color: var(--grey); }
+  .shot { border: 3px solid var(--cream); background: #1A1A1A; }
+  .shot .bar { display: flex; gap: 6px; align-items: center; padding: 8px 12px; border-bottom: 3px solid var(--cream); }
+  .shot .bar i { width: 10px; height: 10px; border: 2px solid var(--cream); border-radius: 50%; }
+  .shot .bar span { margin-left: 10px; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot .missing { display: none; aspect-ratio: 16/10; place-items: center; text-align: center; padding: 20px; color: var(--grey); }
+  .shot.empty img { display: none; }
+  .shot.empty .missing { display: grid; }
+  .shot.mobile .missing { aspect-ratio: 9/16; }
+  .shot figcaption { padding: 10px 12px; border-top: 3px solid var(--cream); }
+  .masters { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); border-top: 3px solid var(--black); margin-top: 28px; max-width: 980px; }
+  .masters li { padding: 14px 18px 14px 0; border-bottom: 1px solid #BDB5A3; display: flex; justify-content: space-between; gap: 12px; }
+  .masters li strong { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 24px; line-height: 1.05; }
+  .masters li span { color: #5A554B; white-space: nowrap; }
+  .figures { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 32px; border-top: 3px solid var(--black); max-width: 980px; }
+  .figures div { padding: 16px 16px 0 0; }
+  .figures b { display: block; font-family: var(--display); font-weight: 400; font-size: 64px; line-height: 1; color: var(--red); }
+  .src { margin-top: 14px; color: #5A554B; }
+  @media (max-width: 900px) { .shots, .masters { grid-template-columns: 1fr; } .figures { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="top mono">
+  <a class="back" href="index.html#trabajo">← Todos los proyectos</a>
+  <nav aria-label="Secciones del caso">
+    <ul>
+      <li><a href="#reto">Reto</a></li>
+      <li><a href="#web">La web</a></li>
+      <li><a href="#papel">Mi papel</a></li>
+      <li><a href="#flujo">Flujo</a></li>
+      <li><a href="#detalle">Un detalle</a></li>
+    </ul>
+  </nav>
+  <span class="right">Caso 01 / 07</span>
+</header>
+
+<main id="main">
+  <section class="p-hero" aria-labelledby="p-title">
+    <div class="crumb mono"><span>Caso de estudio</span><span class="now">En curso</span></div>
+    <h1 id="p-title" class="p-title">Nuclio<span class="r">.school</span></h1>
+    <div class="p-title-ghost" aria-hidden="true">Nuclio.school</div>
+    <div class="p-lead">
+      <p>La web de Nuclio Digital School estaba en WordPress. La estoy pasando a Astro y, mientras tanto, me encargo de que la web del día a día siga funcionando.</p>
+      <div><a class="cta" href="https://nuclio.school">Ver la web ↗</a></div>
+    </div>
+    <dl class="meta">
+      <div><dt class="mono">Rol</dt><dd>Desarrollo web y diseño UI/UX</dd></div>
+      <div><dt class="mono">Desde</dt><dd>Abril 2026</dd></div>
+      <div><dt class="mono">Stack</dt><dd>Astro · Vite · Bun · Git · Vercel</dd></div>
+      <div><dt class="mono">Integraciones</dt><dd>HubSpot</dd></div>
+    </dl>
+  </section>
+
+  <section id="reto" class="chapter" aria-labelledby="reto-t">
+    <div class="num" aria-hidden="true">01</div>
+    <div>
+      <h2 id="reto-t">El reto</h2>
+      <p>Pasar la web de WordPress a Astro sin perder nada por el camino: el objetivo era una copia funcional y con el mismo contenido que la web en producción, pero sobre una base más fácil de mantener.</p>
+      <p>Y hacerlo con la escuela en marcha: mientras migraba, seguían saliendo másters, campañas y cambios que había que publicar.</p>
+    </div>
+  </section>
+
+  <div class="repeat" aria-hidden="true">
+    <div class="giant cut bottom" style="padding-left:40px"><span>WordPress</span></div>
+    <div class="giant" style="padding-left:40px">→ <span class="r">Astro</span></div>
+    <div class="giant cut" style="padding-left:40px"><span>WordPress</span></div>
+  </div>
+
+  <section id="web" class="chapter light" aria-labelledby="web-t">
+    <div class="num" aria-hidden="true">02</div>
+    <div>
+      <h2 id="web-t">La web</h2>
+      <p>nuclio.school es la puerta de entrada a la escuela: presenta los másters, capta solicitudes de información y da soporte a las campañas. Tiene que funcionar para alguien que llega desde un anuncio, desde Google o desde el newsletter.</p>
+      <div class="shots">
+        <figure class="shot">
+          <div class="bar mono" aria-hidden="true"><i></i><i></i><i></i><span>nuclio.school</span></div>
+          <img src="capturas/nuclio-home-desktop.png" alt="Home de nuclio.school en escritorio" onerror="this.closest('.shot').classList.add('empty')">
+          <div class="missing mono">Captura pendiente<br>capturas/nuclio-home-desktop.png</div>
+          <figcaption class="mono">Home · escritorio</figcaption>
+        </figure>
+        <figure class="shot mobile">
+          <div class="bar mono" aria-hidden="true"><i></i><i></i><i></i><span>móvil</span></div>
+          <img src="capturas/nuclio-home-movil.png" alt="Home de nuclio.school en móvil" onerror="this.closest('.shot').classList.add('empty')">
+          <div class="missing mono">Captura pendiente<br>capturas/nuclio-home-movil.png</div>
+          <figcaption class="mono">Home · móvil</figcaption>
+        </figure>
+      </div>
+      <h3 class="mono" style="margin-top:44px">Másters que presenta</h3>
+      <ul class="masters">
+        <li><strong>Automation &amp; AI</strong><span class="mono">4 meses</span></li>
+        <li><strong>Chief AI Strategy</strong><span class="mono">7 meses</span></li>
+        <li><strong>Data Science &amp; AI</strong><span class="mono">6 meses</span></li>
+        <li><strong>Data Analytics</strong><span class="mono">5 meses</span></li>
+        <li><strong>Product Management: AI &amp; Data-Driven</strong><span class="mono">6 meses</span></li>
+        <li><strong>UXUI &amp; AI Design</strong><span class="mono">6 meses</span></li>
+        <li><strong>AI for Creators</strong><span class="mono">4 meses</span></li>
+        <li><strong>Marketing Automation &amp; AI Strategy</strong><span class="mono">6 meses</span></li>
+      </ul>
+      <h3 class="mono" style="margin-top:44px">Qué hay en la home</h3>
+      <ul class="list">
+        <li><span>A</span>Buscador de másters y un quiz para quien no sabe cuál elegir.</li>
+        <li><span>B</span>Por qué estudiar en Nuclio, testimonios y acreditaciones.</li>
+        <li><span>C</span>Formación para empresas, eventos, blog y recursos.</li>
+        <li><span>D</span>Preguntas frecuentes y formulario de solicitud de información.</li>
+      </ul>
+      <div class="figures">
+        <div><b>+300</b><span class="mono">empresas en el ecosistema</span></div>
+        <div><b>86%</b><span class="mono">de empleabilidad</span></div>
+        <div><b>+15</b><span class="mono">premios</span></div>
+        <div><b>2018</b><span class="mono">año de nacimiento</span></div>
+      </div>
+      <p class="src mono">Cifras de la escuela, tal como aparecen en nuclio.school (diciembre de 2026).</p>
+    </div>
+  </section>
+
+  <section id="papel" class="chapter" aria-labelledby="papel-t">
+    <div class="num" aria-hidden="true">03</div>
+    <div>
+      <h2 id="papel-t">Mi papel</h2>
+      <ul class="list" style="border-top-color:var(--cream)">
+        <li><span>A</span>Migración de la web de WordPress a Astro.</li>
+        <li><span>B</span>Mantenimiento diario: contenidos, enlaces y estilos.</li>
+        <li><span>C</span>Landings de los másters y de campañas.</li>
+        <li><span>D</span>SEO técnico y rendimiento.</li>
+        <li><span>E</span>Formularios de HubSpot integrados en la web.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="flujo" class="chapter light" aria-labelledby="flujo-t" style="padding-top:0">
+    <div class="num" aria-hidden="true">04</div>
+    <div>
+      <h2 id="flujo-t">Cómo trabajo</h2>
+      <p>Cada cambio pasa por el mismo camino antes de llegar a producción. Así nada se publica sin revisar.</p>
+      <ol class="flow">
+        <li><span class="mono">01</span><strong>Rama nueva</strong><p>feature/ o fix/ desde develop</p></li>
+        <li><span class="mono">02</span><strong>Pull request</strong><p>A develop, nunca directo a main</p></li>
+        <li><span class="mono">03</span><strong>Revisión automática</strong><p>CI y CodeRabbit</p></li>
+        <li><span class="mono">04</span><strong>Staging</strong><p>develop se despliega solo en Vercel</p></li>
+        <li><span class="mono">05</span><strong>Merge</strong><p>Y se borra la rama</p></li>
+        <li><span class="mono">06</span><strong>Producción</strong><p>main en Vercel</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="detalle" class="chapter" aria-labelledby="detalle-t">
+    <div class="num" aria-hidden="true">05</div>
+    <div>
+      <h2 id="detalle-t">Un detalle: formularios que no se leían</h2>
+      <p>Los formularios de HubSpot venían pensados para fondo oscuro. En las secciones claras, las etiquetas, el texto legal y los enlaces quedaban blanco sobre blanco.</p>
+      <div class="compare">
+        <div>
+          <span class="mono">Antes</span>
+          <p>Un único estilo para todos los formularios.</p>
+          <div class="swatch"><span class="s-bad">Nombre *</span></div>
+        </div>
+        <div>
+          <span class="mono">Después</span>
+          <p>Añadí una variante clara al componente del formulario, que oscurece etiquetas, texto legal y enlaces cuando va sobre fondo claro.</p>
+          <div class="swatch"><span class="s-good">Nombre *</span></div>
+        </div>
+      </div>
+      <p style="margin-top:24px">Como el script de HubSpot vuelve a pintar el formulario, el ajuste se aplica observando sus cambios, con un límite de pasadas para que no se quede en bucle y bloquee la página.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="ahora-t">
+    <div class="num" aria-hidden="true">06</div>
+    <div>
+      <h2 id="ahora-t">Dónde está ahora</h2>
+      <p>La migración sigue abierta: estoy repasando contenido, enlaces y estilos para que la versión en Astro quede igual que la web en producción.</p>
+    </div>
+  </section>
+
+  <nav class="next" aria-label="Más proyectos">
+    <span class="script">¿quieres ver más?</span>
+    <a class="big" href="index.html#trabajo">Todos los proyectos →</a>
+  </nav>
+</main>
+
+<footer class="mono">
+  <span>© 2026 Núria Ruiz Font</span>
+  <a href="mailto:nuriaruizfont@gmail.com">nuriaruizfont@gmail.com</a>
+</footer>
+</body>
+</html>
